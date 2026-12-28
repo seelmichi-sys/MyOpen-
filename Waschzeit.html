@@ -1,0 +1,56 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Waschzeit · Bielefeld</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff3f5;color:#122f3b;font:16px/1.45 system-ui,sans-serif}main{max-width:710px;margin:auto;padding:20px 14px}header,section,.row,.times{display:flex;align-items:center;justify-content:space-between;gap:8px}header{margin:0 4px 20px}h1,h2,p{margin:0}h1{font-size:24px;letter-spacing:-1px}h2{font-size:17px}small,footer,details{font-size:13px;color:#49616d}button,select{font:inherit;color:inherit;border:1px solid #d8e1e6;background:white;padding:10px 12px;border-radius:14px;cursor:pointer;font-size:14px;font-weight:600}article,section{padding:clamp(16px,4vw,26px);background:white;border-radius:23px;margin-bottom:14px}section{background:#103443;color:white;position:relative;overflow:hidden}section small{color:#cae0ea}#price{font-size:clamp(34px,8vw,52px);font-weight:700;letter-spacing:-2px}#light{display:inline-flex;align-items:center;gap:8px;font-size:14px;background:#ffffff14;padding:6px 12px;border-radius:30px}#light:before{content:"";background:var(--tone,#acbdc6);width:12px;height:12px;border-radius:50%;box-shadow:0 0 12px var(--tone)}svg{width:28%;max-width:138px}#best{font-size:clamp(23px,5vw,32px);font-weight:700;letter-spacing:-1px;margin:16px 0 5px;color:#00675c}#compare{font-size:15px}#plot{height:126px;display:flex;align-items:end;gap:2px;border-bottom:1px solid #bacdd4;margin-top:14px}#plot i{flex:1;border-radius:4px 4px 0 0}#plot .now{outline:2px solid #102f3f}input{width:100%;margin:12px 0 0;accent-color:#134358}.times{font-size:12px;color:#49616d}#read{font-weight:600;font-size:14px;margin-top:15px}button[aria-pressed=true]{background:#143c4a;color:white}button:disabled{opacity:.45}footer{padding:5px}summary{cursor:pointer;font-weight:600}details p{margin:10px 0}a{color:#00675c}#info{margin:0 0 12px}.tabs{display:flex;gap:4px}.tabs button{padding:8px}#legend{display:flex;gap:16px;font-size:13px;margin-top:14px}#legend b:before{content:"";display:inline-block;background:var(--c);width:10px;height:10px;border-radius:50%;margin-right:5px}#error{padding:15px} [hidden]{display:none!important}
+</style><main><header><div><h1>Waschzeit</h1><small>33649 Bielefeld · <span id="date"></span></small></div><button id="refresh">↻ Aktualisieren</button></header>
+<p id="error" role="status">Bitte die Datei in einem Browser mit JavaScript öffnen. In der Dateivorschau funktioniert die Ampel nicht.</p>
+<div id="app" hidden>
+<section><div><b id="light"></b><p><span id="price"></span> ct/kWh</p><small id="period"></small></div>
+<svg viewBox="0 0 126 140" fill="none" aria-hidden="true"><rect x="14" y="11" width="104" height="124" rx="15" fill="#082837"/><rect x="6" y="4" width="104" height="124" rx="14" fill="#dceef0"/><path d="M6 33H110" stroke="#97bcc8" stroke-width="2"/><rect x="16" y="15" width="29" height="7" rx="3" fill="#779fae"/><circle cx="94" cy="19" r="8" fill="#103443"/><circle cx="74" cy="19" r="4" fill="var(--tone)"/><circle cx="58" cy="79" r="39" fill="#a0c7cf"/><circle cx="58" cy="79" r="33" fill="#153e52"/><path d="M28 81Q44 68 59 79T88 78A30 30 0 0 1 28 81" fill="#4fb8ca"/><path d="M30 89Q45 98 60 88T86 89A30 30 0 0 1 30 89" fill="#8ee3df"/><path d="M39 68Q44 58 56 57" stroke="white" stroke-width="4" stroke-linecap="round"/><circle cx="68" cy="69" r="4" fill="#cef3fb"/></svg></section>
+<article><div class="row"><h2>Beste Startzeit</h2><select id="duration" aria-label="Programmdauer"></select></div><div id="best" aria-live="polite"></div><p id="compare"></p><small id="scope"></small></article>
+<article><div class="row"><h2>Preisverlauf</h2><div class="tabs"><button id="today">Heute</button><button id="next">Morgen</button></div></div><div id="plot"></div><div class="times"><span>0 Uhr</span><span>6</span><span>12</span><span>18</span><span>24 Uhr</span></div><input id="slider" type="range" min="0" aria-label="Uhrzeit im Diagramm"><div id="read"></div><div id="legend"><b style="--c:#21ae89">Günstig</b><b style="--c:#edb541">Mittel</b><b style="--c:#ed7166">Teuer</b></div></article></div>
+<footer><p id="info"></p><details><summary>Wie werden Preise und Zeiten berechnet?</summary>
+<p>Schätzung für 33649 Bielefeld, kein Kontozugriff. Börsenpreis DE/LU inklusive 19 % MwSt. plus 17,19 ct/kWh für Abgaben und Netz. Abgeleitet aus der öffentlichen <a href="https://tibber.com/de/strompreise">Tibber-Übersicht</a> vom 28.12.2026. Ohne Grundgebühr. Tarifänderungen und zeitvariable Netzentgelte können zu Abweichungen führen.</p>
+<p>Die Ampel vergleicht den aktuellen Preis mit den übrigen Preisen desselben Tages. Grün steht für das günstigste Drittel, Rot für das teuerste. Die Balken zeigen den Abstand zum niedrigsten Preis des Tages.</p>
+<p>Die Empfehlung berücksichtigt die gesamte Laufzeit bei gleichmäßigem Verbrauch. Sie vergleicht einen sofortigen Start mit den nächsten Viertelstunden bis zum Ende der verfügbaren Daten. Die tatsächliche Ersparnis hängt von der Aufheizphase ab. Alle Uhrzeiten gelten für Bielefeld.</p>
+<p>Daten der <a href="https://www.smard.de/home/datennutzung">Bundesnetzagentur · SMARD.de</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), umgerechnet und farblich eingeordnet. Ersatzquelle für Stundenmittelwerte: <a href="https://www.awattar.de/services/api">aWATTar</a>.</p></details></footer></main>
+<script>
+const $=id=>document.getElementById(id),Q=900000,D=96*Q,fmt=opt=>new Intl.DateTimeFormat('de-DE',{timeZone:'Europe/Berlin',...opt}),clock=fmt({hour:'2-digit',minute:'2-digit'}),day=fmt({day:'2-digit',month:'2-digit',year:'numeric'}),hm=t=>clock.format(t),date=t=>day.format(t),num=n=>n.toFixed(2).replace('.',','),colors=['#21ae89','#edb541','#ed7166'];
+function midnight(t){let [d,m,y]=date(t).split('.').map(Number),a=Date.UTC(y,m-1,d);return a-Number(hm(a).slice(0,2))*3600000}
+let data=[],source='',selected=0,stamp=0;
+for(let i=2;i<=16;i++)$('duration').add(new Option(Math.floor(i/4)+' Std. '+(i%4?i%4*15+' Min.':''),i,false,i===8))
+async function get(url){let r=await fetch(url,{signal:AbortSignal.timeout(9000),credentials:'omit',cache:'no-store'});if(!r.ok)throw Error();return r.json()}
+async function load(){
+$('refresh').disabled=true;$('error').hidden=false;$('error').textContent='Preise werden geladen …';
+let now=Date.now(),a=midnight(now),b=midnight(a+30*3600000),c=midnight(b+30*3600000),weeks=new Set();
+for(let t of [a,b]){let k=(new Date(t+12*3600000).getUTCDay()+6)%7;weeks.add(midnight(t+12*3600000-k*D))}
+function series(rows){let map=new Map(rows.filter(([t,p])=>Number.isFinite(p)&&t>=a&&t<c));let out=[];for(let t=a;t<c&&map.has(t);t+=Q)out.push({t,p:map.get(t)*.119+17.19});if(out.length*Q<b-a)throw Error();return out}
+try{
+let rows=await Promise.all([...weeks].map(w=>get('https://www.smard.de/app/chart_data/4169/DE/4169_DE_quarterhour_'+w+'.json').then(j=>j.series).catch(()=>[])));
+data=series(rows.flat());source='SMARD · Viertelstundenpreise'
+}catch{try{let j=await get('https://api.awattar.de/v1/marketdata?start='+a+'&end='+c);data=series(j.data.flatMap(x=>Array.from({length:(x.end_timestamp-x.start_timestamp)/Q},(_,i)=>[x.start_timestamp+i*Q,x.marketprice])));source='aWATTar · Stundenmittelwerte'}catch{
+$('error').textContent='Keine aktuellen Daten. Prüfe die Internetverbindung und tippe auf „Aktualisieren“.';$('app').hidden=true;$('refresh').disabled=false;$('info').textContent='';data=[];return}}
+stamp=Date.now();$('refresh').disabled=false;$('error').hidden=true;$('app').hidden=false;draw()
+}
+let bars=[];
+function inspect(){let i=+$('slider').value,x=bars[i];if(!x)return;$('read').textContent=hm(x.t)+' – '+hm(x.t+Q)+' Uhr · ca. '+num(x.p)+' ct/kWh';$('slider').setAttribute('aria-valuetext',$('read').textContent);Array.from($('plot').children).forEach((e,j)=>e.classList.toggle('now',i===j))}
+function draw(){
+let now=Date.now(),idx=data.findIndex(x=>x.t<=now&&x.t+Q>now);if(idx<0)return;
+let today=data.filter(x=>date(x.t)===date(now)),next=data.filter(x=>date(x.t)!==date(now)&&x.t>now),cur=data[idx],end=data.at(-1).t+Q;
+function scale(arr){let s=arr.map(x=>x.p).sort((a,b)=>a-b),lo=s[Math.floor(s.length/3)],hi=s[Math.floor(2*s.length/3)];return p=>p<lo?0:p>hi?2:1}
+let l=scale(today)(cur.p);document.documentElement.style.setProperty('--tone',['#64efb6','#ffd05c','#ff8b80'][l]);$('date').textContent=date(now).slice(0,6);$('light').textContent=['Jetzt günstig','Jetzt mittel','Jetzt teuer'][l];$('price').textContent='≈ '+num(cur.p);$('period').textContent=hm(cur.t)+' – '+hm(cur.t+Q)+' Uhr · geschätzt';
+let n=+$('duration').value,cost=t=>{if(t+n*Q>end)return Infinity;let sum=0;for(let x of data)sum+=x.p*Math.max(0,Math.min(t+n*Q,x.t+Q)-Math.max(t,x.t));return sum/(n*Q)},start=now,first=cost(now),best=first;
+for(let x of data)if(x.t>now){let v=cost(x.t);if(v<best-.00001){best=v;start=x.t}}
+let label=t=>date(t)===date(now)?'Heute':'Morgen';
+$('best').textContent=!isFinite(best)?'Noch zu wenige Preise':start===now?'Jetzt starten':label(start)+' um '+hm(start)+' Uhr';
+$('compare').textContent=!isFinite(best)?'Später erneut versuchen.':'Ø '+num(best)+' ct/kWh für den Waschgang'+(first-best>=.005?' · '+num(first-best)+' ct/kWh günstiger als jetzt.':'.');
+$('scope').textContent='Verglichen bis '+label(end-1).toLowerCase()+' '+(hm(end)==='00:00'?'24:00':hm(end))+' Uhr.';
+if(!next.length)selected=0;$('next').disabled=!next.length;['today','next'].forEach((id,i)=>$(id).setAttribute('aria-pressed',i===selected));bars=selected?next:today;
+let level=scale(bars),ps=bars.map(x=>x.p),min=Math.min(...ps),range=Math.max(...ps)-min;
+$('plot').replaceChildren(...bars.map((x,i)=>{let e=document.createElement('i');e.style.background=colors[level(x.p)];e.style.height=12+84*(x.p-min)/(range||1)+'%';e.onclick=()=>{$('slider').value=i;inspect()};return e}));
+$('slider').max=bars.length-1;$('slider').value=selected?0:bars.indexOf(cur);inspect();
+$('info').textContent=source+' · Abruf '+hm(stamp)+' Uhr'+(next.length?'':' · Morgen noch nicht verfügbar')
+}
+$('slider').oninput=inspect;$('duration').onchange=draw;$('today').onclick=()=>{selected=0;draw()};$('next').onclick=()=>{selected=1;draw()};$('refresh').onclick=load;
+function tick(){if(!$('refresh').disabled){if(Date.now()-stamp>=Q)load();else if(data.length)draw()}}
+setInterval(tick,60000);document.onvisibilitychange=()=>{if(!document.hidden)tick()};load()
+</script></html>
