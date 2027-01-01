@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0c10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tesla Radar">
+<meta name="description" content="Michaels Tesla-Kaufradar: Model Y L, neue Hardware, HW3, Batterie und Ladegeschwindigkeit.">
+<title>Tesla Radar · Michaels Kaufmonitor</title>
+<style>
+:root{color-scheme:dark;--bg:#0a0b0e;--card:#15171c;--line:#2b2e35;--text:#f4f5f6;--muted:#9da1aa;--red:#e82127;--yellow:#f3b33f;--green:#24bf82}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+body:before{content:"";position:fixed;z-index:-1;top:-100px;right:-140px;width:520px;height:520px;background:radial-gradient(circle,rgba(232,33,39,.13),transparent 66%);pointer-events:none}
+main{width:min(860px,100%);padding:24px 18px 55px;margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:37px}
+.logo{font-size:13px;font-weight:800;letter-spacing:.34em;line-height:1.2}.logo span{color:var(--red)}.logo small{display:block;font-size:10px;letter-spacing:.21em;color:var(--muted);margin-top:7px}
+button{font:inherit;cursor:pointer}.refresh{border:1px solid #4a4c53;border-radius:30px;background:transparent;color:var(--text);font-size:12px;padding:10px 14px;white-space:nowrap;display:flex;align-items:center;gap:8px}.refresh:hover{border-color:var(--red)}.refresh:disabled{opacity:.65;cursor:progress}
+.eyebrow{font-weight:700;color:#c5c7cc;text-transform:uppercase;font-size:11px;letter-spacing:.22em;margin:0 0 10px}
+h1{font-size:clamp(34px,7vw,66px);line-height:1.08;letter-spacing:-.06em;font-weight:750;margin:0 0 14px}h1 b{color:var(--red);font-weight:inherit}
+.lead{max-width:640px;color:var(--muted);font-size:15px;margin:0 0 24px}
+.hero{border:1px solid var(--line);border-radius:27px;padding:clamp(24px,5vw,40px);background:linear-gradient(125deg,#1c2028,#111317 68%);margin-bottom:18px;position:relative;overflow:hidden}.hero:after{content:"";height:2px;position:absolute;bottom:0;left:34px;right:34px;background:linear-gradient(90deg,transparent,var(--red),transparent)}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.tag{display:inline-flex;align-items:center;gap:9px;font-size:11px;color:#e9ebef;letter-spacing:.03em;border:1px solid #43474d;border-radius:28px;padding:7px 12px}.dot{height:8px;width:8px;border-radius:50%;background:var(--yellow);box-shadow:0 0 12px var(--yellow)}.tag.ready .dot{background:var(--green);box-shadow:0 0 12px var(--green)}
+.big{display:flex;align-items:flex-end;gap:25px;flex-wrap:wrap;margin:25px 0 13px}.big strong{font-size:clamp(33px,6vw,54px);letter-spacing:-.05em;line-height:1}.big p{max-width:450px;font-size:14px;color:#c7cbd1;margin:0}.rule{padding-top:17px;border-top:1px solid #373a40;color:var(--muted);font-size:12px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}.metric{background:#ffffff09;border-radius:12px;padding:11px 13px}.metric b{display:block;font-size:20px;letter-spacing:-.04em}.metric span{display:block;color:var(--muted);font-size:11px}
+.section-head{display:flex;justify-content:space-between;gap:10px;align-items:end;margin:37px 0 15px}h2{font-size:23px;letter-spacing:-.035em;margin:0}.section-head small{color:var(--muted);text-align:right}
+.cards{display:grid;gap:12px}.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px 22px;transition:border-color .15s}.card:hover{border-color:#494e59}.card.achieved{border-color:#26765c}
+.card-head{display:flex;justify-content:space-between;align-items:start;gap:16px}.card h3{font-size:18px;line-height:1.2;letter-spacing:-.03em;margin:0 0 4px}.sub{color:var(--muted);font-size:12px}.percent{font-variant-numeric:tabular-nums;font-size:30px;font-weight:750;letter-spacing:-.06em;line-height:1}.percent small{font-size:15px;letter-spacing:0;color:var(--muted);font-weight:500;margin-left:2px}
+.bar{height:7px;border-radius:10px;background:#34363c;overflow:hidden;margin:19px 0 9px}.fill{height:100%;width:0;border-radius:10px;background:linear-gradient(90deg,#e82127,#ff745c);transition:width .5s}.fill.high{background:linear-gradient(90deg,#dca83e,#ffd789)}.fill.done{background:linear-gradient(90deg,#168f66,#39e2a1)}
+.status{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.075em;color:#ffb0a7}.status.high{color:#eac16c}.status.done{color:#7cf2bd}
+.summary{font-size:13px;color:#d2d4d9;margin:10px 0 0}.detail{color:var(--muted);font-size:12px;margin:6px 0 0}
+.sources{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0 0}.sources a{display:inline-flex;align-items:center;gap:4px;font-size:11px;text-decoration:none;color:#e3e5e8;border:1px solid #41444b;padding:5px 9px;border-radius:8px}.sources a:hover{border-color:var(--red);color:white}
+.legend{display:flex;gap:11px;flex-wrap:wrap;margin-top:14px;font-size:11px;color:var(--muted)}.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{height:7px;width:7px;background:#e82127;border-radius:50%}
+.disclaimer{border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin-top:30px;color:var(--muted);font-size:12px}.disclaimer b{color:#e6e8eb}.disclaimer p{margin:7px 0 0}.disclaimer a{color:#f0a4a4}
+footer{color:#767a83;font-size:11px;text-align:center;margin-top:28px}#loadmsg{font-size:11px;color:var(--muted);margin:8px 0 0}
+@media(max-width:500px){main{padding:19px 13px 35px}header{margin-bottom:25px}.hero{padding:24px 20px}.card{padding:19px 17px}.metrics{gap:5px}.metric{padding:9px 8px}.metric b{font-size:18px}.section-head{align-items:start}.section-head small{font-size:10px}.logo{letter-spacing:.2em}}
+@media(prefers-reduced-motion:reduce){.fill{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="logo">TESLA<span> / </span>RADAR<small>MICHAELS KAUFMONITOR</small></div><button id="refresh" class="refresh" type="button" aria-label="Daten neu laden"><span aria-hidden="true">↻</span> Aktualisieren</button></header>
+<p class="eyebrow">MODEL Y · DEUTSCHLAND · TECHNIKMONITOR</p>
+<h1>Warten. Beobachten.<br><b>Entscheiden.</b></h1>
+<p class="lead">Fünf Signale für Deinen nächsten Tesla. Der Monitor trennt Gerüchte, bestätigte Pläne und echte Verfügbarkeit – mit Quellen und einer klaren Kaufampel.</p>
+<section class="hero" aria-labelledby="decision">
+<div class="hero-top"><span id="decisionTag" class="tag"><i class="dot" aria-hidden="true"></i><span id="decisionLabel">NOCH WARTEN</span></span><span class="tag">MODEL Y LONG RANGE AWD · 2023 · HW3 + EAP</span></div>
+<div class="big"><strong id="decision">Kaufampel</strong><p id="decisionReason">Grün erst, wenn neue Hardware im Model Y, Model Y L in Deutschland und grundlegende Batterie-/Ladeverbesserungen tatsächlich verfügbar sind.</p></div>
+<div class="rule">Kaufkriterium: <b>1 + 2 + 5 müssen jeweils 100 % erreichen.</b> TAD für HW3 und Nachrüstung werden separat beobachtet.</div>
+<div class="metrics"><div class="metric"><b id="m1">–</b><span>Neue Hardware</span></div><div class="metric"><b id="m2">–</b><span>Model Y L DE</span></div><div class="metric"><b id="m5">–</b><span>Batterie & Laden</span></div></div>
+</section>
+<div class="section-head"><h2>Die fünf Signale</h2><small id="date">Stand: Lade Daten …</small></div>
+<div id="cards" class="cards" aria-live="polite"></div>
+<div class="legend"><span><i></i> Frühphase</span><span><i style="background:#f3b33f"></i> Konkrete Signale</span><span><i style="background:#24bf82"></i> Verfügbar</span></div>
+<section class="disclaimer"><b>Was bedeuten die Prozentwerte?</b>
+<p>Sie sind eine <b>redaktionelle Reifegradskala</b>, keine mathematische Wahrscheinlichkeit. Gerüchte können einen niedrigen Trendwert auslösen; offizielle Ankündigungen erhöhen ihn. <b>100 % gibt es erst bei tatsächlicher Verfügbarkeit in Deutschland für den jeweiligen Anwendungsfall.</b></p>
+<p>Skala: 0–19 keine bestätigte Option · 20–39 Entwicklung/Gerücht · 40–59 konkrete Indizien/international · 60–79 für Deutschland angekündigt · 80–99 Marktstart bestätigt, noch nicht verfügbar · 100 verfügbar.</p>
+<p>Die Website führt <b>keine eigene ChatGPT-Suche</b> aus. Bei jedem Aufruf und bei „Aktualisieren“ lädt sie die neueste Datei <a href="./Tesla-status.json" target="_blank" rel="noopener">Tesla-status.json</a> aus diesem Repository. Die Daten werden separat nach Recherche aktualisiert. Alte Daten werden nicht als Live-Analyse ausgegeben.</p>
+<p id="loadmsg" role="status">Daten werden abgerufen …</p>
+</section>
+<footer>TESLA RADAR · Persönliches, unabhängiges Dashboard · Keine Verbindung zu Tesla, Inc.</footer>
+</main>
+<script>
+"use strict";
+const fallback={
+ updated:"2027-01-01",checked:"2027-01-01",
+ items:[
+ {id:"hardware",name:"Neue Tesla-Hardware",subtitle:"Nachfolger von HW4 im Model Y",score:35,level:"Entwicklung / Planung",confirmed:false,summary:"AI5/AI6 in Entwicklung; noch kein deutscher Model-Y-Lieferstart mit Nachfolge-Hardware belegt.",evidence:"Geplante Chipproduktion ist nicht mit Fahrzeugauslieferung gleichzusetzen.",sources:[{title:"Tesla Investor Relations",url:"https://ir.tesla.com"}]},
+ {id:"modelyl",name:"Model Y L Deutschland",subtitle:"Bestellbar und lieferbar",score:45,level:"International bekannt",confirmed:false,summary:"Ein deutscher Bestellstart des als Model Y L bezeichneten Modells ist nicht bestätigt.",evidence:"Der deutsche Konfigurator ist die maßgebliche Referenz.",sources:[{title:"Tesla-Konfigurator",url:"https://www.tesla.com/de_de/modely/design"}]},
+ {id:"tad",name:"TAD für HW3",subtitle:"Dein Model Y 2023 mit EAP",score:10,level:"Keine Freigabe",confirmed:false,summary:"Keine bestätigte deutsche TAD- oder TAD-Light-Freigabe für HW3 mit Enhanced Autopilot.",evidence:"Nicht mit FSD-Kaufrechten oder HW4-Zulassung verwechseln.",sources:[{title:"ADAC",url:"https://www.adac.de/news/auto-tesla-assisted-driving-deutschland/"}]},
+ {id:"retrofit",name:"HW-Nachrüstung",subtitle:"Model Y 2023 / HW3",score:5,level:"Kein bestätigtes Angebot",confirmed:false,summary:"Keine bestätigte neue Rechner-Nachrüstung speziell für Dein Fahrzeug.",evidence:"EAP ist nicht FSD.",sources:[{title:"Tesla Support",url:"https://www.tesla.com/de_de/support"}]},
+ {id:"charging",name:"Batterie & Ladetechnik",subtitle:"Grundlegend verbessert im deutschen Model Y",score:40,level:"Technik vorhanden, nicht im Y",confirmed:false,summary:"V4-Supercharger-Technik existiert; eine deutlich schnellere neue Batterie-/Ladearchitektur im deutschen Model Y ist nicht bestätigt.",evidence:"Nicht nur Peak-kW, sondern 10–80 % und Ladekurve vergleichen.",sources:[{title:"Tesla V4",url:"https://www.tesla.com/de_DE/supercharger-for-business"}]}
+]};
+const ids=["hardware","modelyl","tad","retrofit","charging"], names={hardware:"m1",modelyl:"m2",charging:"m5"};
+const $=id=>document.getElementById(id);
+function node(tag,cls,value){const e=document.createElement(tag);if(cls)e.className=cls;if(value!==undefined)e.textContent=value;return e}
+function verifiedScore(x){let v=Math.round(Number(x.score));if(!Number.isFinite(v))v=0;v=Math.max(0,Math.min(100,v));return v===100 && x.confirmed!==true?99:v}
+function valid(x){return x&&typeof x==="object"&&typeof x.updated==="string"&&Array.isArray(x.items)&&ids.every(id=>x.items.some(z=>z.id===id&&typeof z.name==="string"&&z.score!==undefined))}
+function render(data,isFallback){
+ const byId=Object.fromEntries(data.items.map(x=>[x.id,x]));
+ const ready=id=>byId[id]&&byId[id].confirmed===true&&verifiedScore(byId[id])===100;
+ const buy=ready("hardware")&&ready("modelyl")&&ready("charging");
+ $("decisionTag").classList.toggle("ready",buy);
+ $("decisionLabel").textContent=buy?"ALLE KAUFKRITERIEN ERFÜLLT":"NOCH WARTEN";
+ $("decision").textContent=buy?"Kaufkriterien erfüllt":"Noch nicht kaufen";
+ $("decisionReason").textContent=buy?"Neue Tesla-Hardware, Model Y L und grundlegende Lade-/Batterieverbesserungen sind als verfügbar bestätigt. Prüfe vor einer Bestellung noch Preis, Ausstattung und individuelle Wünsche.":"Deine drei Pflichtkriterien sind noch nicht alle verfügbar. Die Anzeige wird erst dann grün, wenn jedes einzelne bestätigt 100 % erreicht.";
+ for(const [id,element] of Object.entries(names))$(element).textContent=verifiedScore(byId[id])+" %";
+ $("date").textContent="Recherche: "+new Date(data.updated+"T12:00:00").toLocaleDateString("de-DE",{day:"2-digit",month:"long",year:"numeric"})+(isFallback?" · Ersatzstand":"");
+ const cards=$("cards");cards.replaceChildren();
+ ids.forEach((id,i)=>{
+  const x=byId[id];if(!x)return;const score=verifiedScore(x),done=x.confirmed===true&&score===100;
+  const c=node("article","card"+(done?" achieved":""));const head=node("div","card-head"),lhs=node("div");
+  lhs.append(node("h3","",String(i+1).padStart(2,"0")+"  "+x.name),node("div","sub",x.subtitle||""));
+  const pct=node("div","percent");pct.append(document.createTextNode(String(score)),node("small","", "%"));head.append(lhs,pct);c.append(head);
+  const track=node("div","bar");track.setAttribute("role","progressbar");track.setAttribute("aria-label",x.name);track.setAttribute("aria-valuemin","0");track.setAttribute("aria-valuemax","100");track.setAttribute("aria-valuenow",String(score));
+  const fill=node("div","fill"+(done?" done":score>=60?" high":""));fill.style.width=score+"%";track.append(fill);c.append(track);
+  c.append(node("div","status"+(done?" done":score>=60?" high":""),done?"IN DEUTSCHLAND VERFÜGBAR":x.level||"In Prüfung"));
+  c.append(node("p","summary",x.summary||""),node("p","detail",x.evidence||""));
+  const links=node("div","sources");(Array.isArray(x.sources)?x.sources:[]).forEach(s=>{
+   try{const u=new URL(s.url);if(u.protocol!=="https:")return;const a=node("a","",String(s.title||"Quelle")+" ↗");a.href=u.href;a.target="_blank";a.rel="noopener noreferrer";links.append(a)}catch(e){}
+  });c.append(links);cards.append(c)
+ });
+}
+async function refresh(){
+ const b=$("refresh");b.disabled=true;const paths=["./Tesla-status.json","https://raw.githubusercontent.com/seelmichi-sys/MyOpen-/main/Tesla-status.json"];
+ let lastError="";
+ for(const path of paths){
+  try{
+   const url=path+(path.includes("?")?"&":"?")+"v="+Date.now();
+   const res=await fetch(url,{cache:"no-store",signal:AbortSignal.timeout(9000)});
+   if(!res.ok)throw Error("HTTP "+res.status);
+   const data=await res.json();
+   if(!valid(data))throw Error("Dateiformat ungültig");
+   render(data,false);$("loadmsg").textContent="Stand der letzten redaktionellen Prüfung: "+data.updated+". Daten aus dem GitHub-Repository geladen; keine Live-KI-Abfrage.";
+   b.disabled=false;return
+  }catch(err){lastError=String(err.message||err)}
+ }
+ render(fallback,true);$("loadmsg").textContent="Keine Verbindung zu GitHub ("+lastError+"). Es wird der gespeicherte Ersatzstand vom 01.01.2027 gezeigt, nicht der aktuelle Live-Stand.";
+ b.disabled=false;
+}
+$("refresh").addEventListener("click",refresh);
+render(fallback,true);refresh();
+</script>
+</body></html>
