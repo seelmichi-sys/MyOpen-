@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tesla Radar">
+<title>Neues Model Y? · Tesla Radar</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23131417'/%3E%3Crect x='8' y='22' width='44' height='20' rx='5' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Cpath d='M56 28v8' stroke='white' stroke-width='4'/%3E%3Cpath d='M16 26v12m9-12v12' stroke='%23ef434b' stroke-width='6'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+:root{--paper:#fff;--ink:#f6f6f8;--gray:#afb0b4;--track:#3c3d3f;--red:#ef434b;--green:#4cdd83}
+body{margin:0;background:var(--paper);font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%;color:var(--ink)}
+main{width:min(92%,480px);margin:clamp(14px,5vw,38px) auto max(20px,env(safe-area-inset-bottom));container-type:inline-size}
+.panel{padding:5.85cqw 5.85cqw 6.2cqw;border-radius:8.25cqw;background:#131417;box-shadow:0 4px 14px #00000012;font-size:3.75cqw;line-height:1.25}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:2cqw;font-size:4.28cqw;color:var(--gray);margin-bottom:8.25cqw}
+h1,h2,p{margin:0}h1{font:inherit;margin-top:1cqw}
+#decision{display:block;color:var(--ink);margin-top:1.3cqw;font-size:8.65cqw;line-height:1.1;letter-spacing:-.035em;font-weight:700}
+#decision.go,.done .measure,.done .arrow{color:var(--green)}
+.gauge{width:32.65cqw;flex:none}
+.battery{display:flex;position:relative;width:30.92cqw;height:11.7cqw;background:var(--track);gap:1.18cqw;padding:1.18cqw;border-radius:2.78cqw;margin-bottom:1.27cqw}
+.battery:after{content:"";position:absolute;top:30%;left:102%;height:40%;width:1.15cqw;border-radius:1cqw;background:var(--track)}
+.cell{display:flex;align-items:end;flex:1;background:#5d5e60;overflow:hidden;border-radius:1.42cqw}
+.cell i{display:block;width:100%;height:var(--value);background:var(--red)}
+details{margin:0}
+#signals{display:grid;gap:6.17cqw}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) 21cqw;gap:2cqw;align-items:center;min-height:10.15cqw;-webkit-tap-highlight-color:transparent}
+summary::-webkit-details-marker{display:none}
+summary:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #62a9ff;outline-offset:4px;border-radius:4px}
+.title{font-weight:600;letter-spacing:-.012em}
+.sub{display:block;color:var(--gray);margin-top:1.05cqw}
+.measure{align-self:stretch;display:flex;justify-content:space-between;flex-direction:column;padding-top:.85cqw}
+.num{display:flex;justify-content:flex-end;align-items:center;gap:1.65cqw;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.arrow{width:5.6cqw;height:4.5cqw;stroke:currentColor;stroke-width:2.25;fill:none;stroke-linecap:round;stroke-linejoin:round;color:var(--gray)}
+.bar{display:block;background:var(--track);border-radius:4cqw;overflow:hidden;height:2.33cqw;width:21cqw}
+.bar i{background:var(--red);width:var(--value);height:100%;display:block}
+.done i{background:var(--green)}
+h2{font-size:6.05cqw;letter-spacing:-.03em;line-height:1.2;font-weight:600;margin:8.45cqw 0 3.96cqw}
+.scale{display:grid;gap:3.45cqw}
+.key{display:grid;grid-template-columns:21cqw 1fr auto;align-items:center;gap:2.35cqw;letter-spacing:-.01em}
+.key span:last-child{color:var(--gray);font-variant-numeric:tabular-nums}
+.more{margin-top:2.75cqw;padding:3.4cqw;background:#222428;border-radius:3cqw;font-size:max(13px,3.36cqw);line-height:1.47;color:#d0d1d5;overflow-wrap:anywhere}
+.more p+p{margin-top:7px}.more b{color:#fff}a{color:#fff;text-underline-offset:3px;display:block;padding:6px 0}
+footer{color:#62646a;font-size:clamp(12px,3.5cqw,15px);text-align:center;line-height:1.45;padding:3.1cqw 1cqw 0}
+footer p{margin-top:5px}button{color:inherit;border:0;font:inherit;padding:10px;background:none;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+button:disabled{opacity:.65}
+#note{font-size:.94em}#note:empty{display:none}
+@media(max-width:350px){main{width:96%}.panel{font-size:4cqw}.key{gap:1.6cqw;letter-spacing:-.025em}.num{gap:1cqw}}
+</style>
+</head>
+<body>
+<main>
+<section class="panel" aria-label="Tesla-Kaufmonitor für Deutschland">
+<header>
+<div><h1>Neues Model Y?</h1><strong id="decision">Lade …</strong></div>
+<div class="gauge"><div class="battery" id="battery" aria-hidden="true"><span class="cell"></span><span class="cell"></span><span class="cell"></span></div><div id="count">– von 3 erfüllt</div></div>
+</header>
+<div id="signals"></div>
+<noscript>Bitte JavaScript für die Anzeige der Bewertungen aktivieren.</noscript>
+<h2>So zählt die Tendenz</h2>
+<div class="scale">
+<div class="key"><span class="bar"><i style="--value:30%"></i></span>Gerüchte<span>10–30 %</span></div>
+<div class="key"><span class="bar"><i style="--value:60%"></i></span>Mehrere Berichte<span>40–60 %</span></div>
+<div class="key"><span class="bar"><i style="--value:90%"></i></span>Von Tesla angekündigt<span>70–90 %</span></div>
+<div class="key done"><span class="bar"><i style="--value:100%"></i></span>Verfügbar<span>100 %</span></div>
+</div>
+</section>
+<footer>
+<div role="status"><span id="stamp">Daten werden geladen …</span> · <button id="reload" type="button">Aktualisieren</button><p id="note"></p></div>
+<p>Für die Kaufempfehlung zählen Hardware, Model Y L und Ladetechnik. Alle drei müssen in Deutschland verfügbar sein.</p>
+<p>Tippe auf eine Zeile für Details und Quellen.</p>
+</footer>
+</main>
+<script>
+'use strict';
+const ids=['hardware','modelyl','tad','retrofit','charging'];
+const required=['hardware','modelyl','charging'];
+const $=id=>document.getElementById(id);
+const el=(tag,cls,value)=>{const n=document.createElement(tag);n.className=cls;if(value!==undefined)n.textContent=value;return n};
+const isScore=v=>Number.isInteger(v)&&v>=0&&v<=100&&v%10===0;
+const available=x=>x.score===100&&x.confirmed===true;
+function validate(d){
+ if(d?.schema!==2||!/^\d{4}-\d\d-\d\d$/.test(d.checked)||!Number.isFinite(Date.parse(d.checked))||!Array.isArray(d.items)||d.items.length!==ids.length)return false;
+ return ids.every(id=>d.items.some(x=>x?.id===id&&isScore(x.score)&&x.confirmed===(x.score===100)&&
+   ['name','subtitle','summary','evidence'].every(k=>typeof x[k]==='string'&&x[k].trim())&&
+   Array.isArray(x.sources)&&x.sources.some(s=>/^https:\/\//.test(s?.url))));
+}
+function trend(d,x){
+ if(isScore(x.previousScore))return Math.sign(x.score-x.previousScore);
+ return d.baseline===true&&[-1,1].includes(x.initialTrend)?x.initialTrend:0;
+}
+function icon(v){
+ const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),p=document.createElementNS(ns,'path');
+ svg.setAttribute('viewBox','0 0 25 20');svg.setAttribute('class','arrow');svg.setAttribute('role','img');
+ svg.setAttribute('aria-label',['Tendenz fallend','Tendenz gleichbleibend','Tendenz steigend'][v+1]);
+ p.setAttribute('d',v?'M2 16L9 9L13 13L22 4 M16 4H22V10':'M3 10H21 M14 3L21 10L14 17');
+ if(v<0)p.setAttribute('transform','translate(0 20) scale(1 -1)');
+ svg.append(p);return svg;
+}
+function fill(kind,x){
+ const n=el('span',kind+(available(x)?' done':''));n.style.setProperty('--value',x.score+'%');n.append(el('i',''));n.setAttribute('aria-hidden','true');return n;
+}
+function draw(d){
+ const items=Object.fromEntries(d.items.map(x=>[x.id,x])),goals=required.map(id=>items[id]),total=goals.filter(available).length;
+ $('decision').textContent=total===3?'Kaufen':'Warten';
+ $('decision').classList.toggle('go',total===3);
+ $('count').textContent=total+' von 3 erfüllt';
+ $('battery').replaceChildren(...goals.map(x=>fill('cell',x)));
+ const opened=new Set([...document.querySelectorAll('details[open]')].map(e=>e.id));
+ $('signals').replaceChildren(...ids.map(id=>{
+  const x=items[id],row=el('details',available(x)?'done':''),head=el('summary',''),left=el('span','');
+  row.id=id;row.open=opened.has(id);
+  left.append(el('span','title',x.name),el('span','sub',x.subtitle));
+  const right=el('span','measure'),num=el('span','num',x.score+' %');
+  num.append(icon(trend(d,x)));right.append(num,fill('bar',x));head.append(left,right);
+  const more=el('div','more');
+  const label=x.score===100?'Verfügbar':x.score>=70?'Von Tesla angekündigt':x.score>=40?'Mehrere Berichte':x.score?'Gerüchte':'Keine Hinweise';
+  more.append(el('b','',label+' · '+(required.includes(id)?'Kaufkriterium':'Zur Information')),el('p','',x.summary),el('p','',x.evidence));
+  if(isScore(x.previousScore))more.append(el('p','','Vorher '+x.previousScore+' % · Jetzt '+x.score+' %'));
+  for(const s of x.sources){
+   try{const u=new URL(s.url);if(u.protocol!=='https:')continue;
+    const a=el('a','',(s.title||u.hostname)+' ↗');a.href=u.href;a.rel='noopener noreferrer';a.target='_blank';more.append(a);
+   }catch{}
+  }
+  row.append(head,more);return row;
+ }));
+ $('stamp').textContent='Stand '+d.checked.split('-').reverse().join('.');
+}
+const cacheKey='tesla-radar-v2';
+let current;
+async function refresh(){
+ $('reload').disabled=true;$('note').textContent='Bewertungen werden geladen …';
+ let loaded=false;
+ for(const path of ['./Tesla-status.json','https://raw.githubusercontent.com/seelmichi-sys/MyOpen-/gh-pages/Tesla-status.json']){
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),7000);
+  try{
+   const res=await fetch(path+'?v='+Date.now(),{cache:'no-store',credentials:'omit',signal:controller.signal});
+   if(!res.ok)continue;
+   const d=await res.json();
+   if(!validate(d)||current&&d.checked<current.checked)continue;
+   draw(d);current=d;loaded=true;
+   try{localStorage.setItem(cacheKey,JSON.stringify(d))}catch{}
+   break;
+  }catch{}finally{clearTimeout(timer)}
+ }
+ if(!current){$('decision').textContent='Unklar';$('stamp').textContent='Keine Daten'}
+ const notes=[];
+ if(!loaded)notes.push(current?'Abruf fehlgeschlagen. Gespeicherter Stand.':'Statusdatei nicht erreichbar. Bitte erneut versuchen.');
+ if(current?.baseline)notes.push('Startwerte und Pfeile aus der Vorlage.');
+ else if(current)notes.push('Pfeile zeigen die Änderung zur letzten Bewertung.');
+ if(current&&Date.now()-Date.parse(current.checked)>10*86400000)notes.push('Die letzte Prüfung liegt mehr als zehn Tage zurück.');
+ $('note').textContent=notes.join(' ');$('reload').disabled=false;
+}
+try{const d=JSON.parse(localStorage.getItem(cacheKey));if(validate(d)){current=d;draw(d)}}catch{}
+$('reload').onclick=refresh;refresh();
+</script>
+</body>
+</html>

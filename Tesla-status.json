@@ -1,0 +1,116 @@
+{
+  "schema": 2,
+  "updated": "2027-01-01",
+  "checked": "2027-01-01",
+  "editor": "Startwerte und Pfeile aus der Designvorlage. Die Prozentwerte zeigen die Stärke der Hinweise.",
+  "items": [
+    {
+      "id": "hardware",
+      "name": "Nachfolger von HW4",
+      "subtitle": "Kein Start im Model Y belegt",
+      "score": 20,
+      "level": "Gerüchte",
+      "confirmed": false,
+      "summary": "Tesla entwickelt AI5/AI6. Ein deutsches Model Y mit nachweislich verbauter Nachfolge-Hardware ist nicht bestätigt.",
+      "evidence": "Ein Produktionsplan für einen KI-Chip allein belegt noch keinen Einbau in deutsche Kundenfahrzeuge.",
+      "sources": [
+        {
+          "title": "Tesla – Quartalsbericht (AI5/AI6)",
+          "url": "https://ir.tesla.com/_flysystem/s3/sec/000162828026003837/tsla-20260128-gen.pdf"
+        },
+        {
+          "title": "Tesla Deutschland – Model Y",
+          "url": "https://www.tesla.com/de_de/modely/design"
+        }
+      ],
+      "previousScore": null,
+      "initialTrend": -1
+    },
+    {
+      "id": "modelyl",
+      "name": "Model Y L in Deutschland",
+      "subtitle": "Kein deutscher Bestellstart",
+      "score": 40,
+      "level": "Mehrere Berichte",
+      "confirmed": false,
+      "summary": "Das Model Y L ist international bekannt. Für die Wertung zählt die tatsächliche Verfügbarkeit in Deutschland.",
+      "evidence": "Die offizielle deutsche Model-Y-Bestellseite bietet bislang keinen als Model Y L bezeichneten Sechssitzer.",
+      "sources": [
+        {
+          "title": "Tesla Deutschland – Konfigurator",
+          "url": "https://www.tesla.com/de_de/modely/design"
+        }
+      ],
+      "previousScore": null,
+      "initialTrend": 0
+    },
+    {
+      "id": "tad",
+      "name": "TAD für HW3",
+      "subtitle": "Keine Freigabe für HW3",
+      "score": 20,
+      "level": "Gerüchte",
+      "confirmed": false,
+      "summary": "Eine Freischaltung von TAD oder einer Light-Version für das Model Y von 2023 mit HW3 und Enhanced Autopilot ist in Deutschland bisher nicht belegt.",
+      "evidence": "Berichte über Freigaben neuerer Tesla-Hardware gelten nicht automatisch für HW3 oder für EAP.",
+      "sources": [
+        {
+          "title": "ADAC – TAD Deutschland und HW3",
+          "url": "https://www.adac.de/news/auto-tesla-assisted-driving-deutschland/"
+        },
+        {
+          "title": "Tesla – Assisted Driving",
+          "url": "https://www.tesla.com/de_de/support/tesla-assisted-driving"
+        }
+      ],
+      "previousScore": null,
+      "initialTrend": 1
+    },
+    {
+      "id": "retrofit",
+      "name": "Nachrüstung Model Y 2023",
+      "subtitle": "Kein Angebot für EAP",
+      "score": 20,
+      "level": "Gerüchte",
+      "confirmed": false,
+      "summary": "Für das Model Y von 2023 mit HW3 und Enhanced Autopilot ist noch kein buchbarer Hardwaretausch bestätigt.",
+      "evidence": "Angebote, die einen früheren FSD-Kauf voraussetzen, zählen für EAP nicht.",
+      "sources": [
+        {
+          "title": "Tesla Deutschland – Support",
+          "url": "https://www.tesla.com/de_de/support"
+        },
+        {
+          "title": "Tesla Deutschland – Konfigurator und Inzahlungnahme",
+          "url": "https://www.tesla.com/de_de/modely/design"
+        }
+      ],
+      "previousScore": null,
+      "initialTrend": 0
+    },
+    {
+      "id": "charging",
+      "name": "Batterie und Laden",
+      "subtitle": "Kein großer Sprung belegt",
+      "score": 10,
+      "level": "Gerüchte",
+      "confirmed": false,
+      "summary": "Teslas V4-Infrastruktur unterstützt hohe Leistung und höhere Spannungen. Eine entsprechend grundlegend erneuerte Lade-/Batteriearchitektur im deutschen Model Y ist nicht bestätigt.",
+      "evidence": "Entscheidend sind Ladekurve und Ladezeit von 10 auf 80 % im Model Y. Eine höhere Leistung der Ladesäule allein reicht nicht aus.",
+      "sources": [
+        {
+          "title": "Tesla – V4-Supercharger-Technik",
+          "url": "https://www.tesla.com/de_DE/supercharger-for-business"
+        },
+        {
+          "title": "Tesla Deutschland – Model Y",
+          "url": "https://www.tesla.com/de_de/modely"
+        }
+      ],
+      "previousScore": null,
+      "initialTrend": 0
+    }
+  ],
+  "method": "0 % keine Hinweise · 10–30 % Gerüchte · 40–60 % mehrere unabhängige Berichte · 70–90 % von Tesla angekündigt · 100 % nachweislich in Deutschland verfügbar. Nur Zehnerschritte. Für die Kaufempfehlung zählen hardware, modelyl und charging mit jeweils 100 % und confirmed=true. Die Bewertung ist keine Wahrscheinlichkeit.",
+  "baseline": true
+}
