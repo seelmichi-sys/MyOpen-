@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "updated": "2027-01-01",
+  "checked": "2027-01-01",
+  "editor": "Recherche-Snapshot · redaktionelle Einordnung, keine Wahrscheinlichkeiten",
+  "items": [
+    {
+      "id": "hardware",
+      "name": "Neue Tesla-Hardware",
+      "subtitle": "Nachfolger von HW4 im Model Y",
+      "score": 35,
+      "level": "Entwicklung / Planung",
+      "confirmed": false,
+      "summary": "Tesla entwickelt AI5/AI6. Ein deutsches Model Y mit nachweislich verbauter Nachfolge-Hardware ist nicht bestätigt.",
+      "evidence": "Tesla nennt AI5-Produktion für 2027 als Plan; kein konkreter deutscher Model-Y-Lieferstart.",
+      "sources": [
+        {
+          "title": "Tesla – Quartalsbericht (AI5/AI6)",
+          "url": "https://ir.tesla.com/_flysystem/s3/sec/000162828026003837/tsla-20260128-gen.pdf"
+        },
+        {
+          "title": "Tesla Deutschland – Model Y",
+          "url": "https://www.tesla.com/de_de/modely/design"
+        }
+      ]
+    },
+    {
+      "id": "modelyl",
+      "name": "Model Y L Deutschland",
+      "subtitle": "Bestellbar und lieferbar",
+      "score": 45,
+      "level": "International bekannt",
+      "confirmed": false,
+      "summary": "Ein Model Y L ist international bekannt, aber in Deutschland bisher nicht als bestellbare Y-L-Variante bestätigt.",
+      "evidence": "Die offizielle deutsche Model-Y-Bestellseite bietet bislang keinen als Model Y L bezeichneten Sechssitzer.",
+      "sources": [
+        {
+          "title": "Tesla Deutschland – Konfigurator",
+          "url": "https://www.tesla.com/de_de/modely/design"
+        }
+      ]
+    },
+    {
+      "id": "tad",
+      "name": "TAD für HW3",
+      "subtitle": "Dein Model Y 2023 mit EAP",
+      "score": 10,
+      "level": "Keine Freigabe",
+      "confirmed": false,
+      "summary": "TAD ist für HW3 in Deutschland derzeit nicht freigegeben. Eine HW3-Light-Version für Besitzer von Enhanced Autopilot ist nicht bestätigt.",
+      "evidence": "Berichte über Freigaben neuerer Tesla-Hardware gelten nicht automatisch für HW3 oder für EAP.",
+      "sources": [
+        {
+          "title": "ADAC – TAD Deutschland und HW3",
+          "url": "https://www.adac.de/news/auto-tesla-assisted-driving-deutschland/"
+        },
+        {
+          "title": "Tesla – Assisted Driving",
+          "url": "https://www.tesla.com/de_de/support/tesla-assisted-driving"
+        }
+      ]
+    },
+    {
+      "id": "retrofit",
+      "name": "HW-Nachrüstung",
+      "subtitle": "Model Y 2023 / HW3",
+      "score": 5,
+      "level": "Kein bestätigtes Angebot",
+      "confirmed": false,
+      "summary": "Keine offiziell zugesagte Umrüstung Deines HW3-Model-Y auf die neuere Rechnergeneration gefunden.",
+      "evidence": "HW3-Besitz, gekaufter Enhanced Autopilot und gekauftes FSD sind getrennt zu betrachten; FSD-Angebote nicht auf EAP übertragen.",
+      "sources": [
+        {
+          "title": "Tesla Deutschland – Support",
+          "url": "https://www.tesla.com/de_de/support"
+        },
+        {
+          "title": "Tesla Deutschland – Konfigurator und Inzahlungnahme",
+          "url": "https://www.tesla.com/de_de/modely/design"
+        }
+      ]
+    },
+    {
+      "id": "charging",
+      "name": "Batterie & Ladetechnik",
+      "subtitle": "Grundlegend verbessert im deutschen Model Y",
+      "score": 40,
+      "level": "Technik vorhanden, nicht im Y",
+      "confirmed": false,
+      "summary": "Teslas V4-Infrastruktur unterstützt hohe Leistung und höhere Spannungen. Eine entsprechend grundlegend erneuerte Lade-/Batteriearchitektur im deutschen Model Y ist nicht bestätigt.",
+      "evidence": "500 kW Säulenleistung heißt nicht, dass das Model Y diese Ladeleistung nutzen kann. Relevant sind reale 10–80-%-Zeit und Ladekurve.",
+      "sources": [
+        {
+          "title": "Tesla – V4-Supercharger-Technik",
+          "url": "https://www.tesla.com/de_DE/supercharger-for-business"
+        },
+        {
+          "title": "Tesla Deutschland – Model Y",
+          "url": "https://www.tesla.com/de_de/modely"
+        }
+      ]
+    }
+  ],
+  "method": "Orientierungsskala: 0–19 keine bestätigte Option; 20–39 Entwicklung oder Gerücht; 40–59 konkrete Anzeichen bzw. international vorhanden; 60–79 offizielle Ankündigung für Deutschland; 80–99 Bestell-/Lieferstart bestätigt, aber noch nicht verfügbar; 100 in Deutschland für den definierten Anwendungsfall tatsächlich verfügbar. Werte sind redaktionelle Einordnungen, keine Wahrscheinlichkeiten. 100 wird nur zusammen mit confirmed=true vergeben."
+}
